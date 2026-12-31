@@ -1,5 +1,62 @@
 [
   {
+    "title": "Python: add to_georgian",
+    "text": "Write `to_georgian(text)`, the reverse of `to_latin`. The JavaScript version is in `src/transliterate.js`. Longer matches must win, so that `ch'` is read before `ch`. Export it in `python/kartuli/__init__.py`, and the cases in `shared/cases.json` test it by themselves. The [Python guide](https://github.com/anipiro/kartuli/blob/main/python/README.md) has the steps.",
+    "labels": [
+      "python",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Python: add normalize",
+    "text": "Write `normalize(text)`, which gives Georgian and casual Latin spelling one common form. The JavaScript version is in `src/normalize.js`. Export it in `python/kartuli/__init__.py`, and the cases in `shared/cases.json` test it by themselves. The [Python guide](https://github.com/anipiro/kartuli/blob/main/python/README.md) has the steps.",
+    "labels": [
+      "python",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Python: add number_to_words",
+    "text": "Write `number_to_words(n)`. The JavaScript version is in `src/numbers.js`. Georgian counts in twenties, so 75 is \"three twenties and fifteen\". Raise `ValueError` for numbers that are out of range. Export it in `python/kartuli/__init__.py`, and the cases in `shared/cases.json` test it by themselves. The [Python guide](https://github.com/anipiro/kartuli/blob/main/python/README.md) has the steps.",
+    "labels": [
+      "python",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Python: add slugify",
+    "text": "Write `slugify(text)`, which makes the last part of a web address. The JavaScript version is in `src/slugify.js` and is one short line on top of `to_latin`. Export it in `python/kartuli/__init__.py`, and the cases in `shared/cases.json` test it by themselves. The [Python guide](https://github.com/anipiro/kartuli/blob/main/python/README.md) has the steps.",
+    "labels": [
+      "python",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Python: add matches",
+    "text": "Write `matches(text, query)`. It needs `normalize`, so check that the `normalize` task is merged first, or agree with the person who has it. The JavaScript version is in `src/normalize.js`. Export it in `python/kartuli/__init__.py`, and the cases in `shared/cases.json` test it by themselves. The [Python guide](https://github.com/anipiro/kartuli/blob/main/python/README.md) has the steps.",
+    "labels": [
+      "python",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Python: use kartuli from the terminal",
+    "text": "Add `python -m kartuli latin \"წყალი\"` with `argparse` and one subcommand per function that exists. Add a test that runs the command.",
+    "labels": [
+      "python",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Python: check types and style in CI",
+    "text": "Add a GitHub Actions job that runs `ruff check` and `mypy --strict` on `python/`, and fix what they find. They should be development tools only, not dependencies of the package.",
+    "labels": [
+      "python",
+      "tests",
+      "no Georgian needed"
+    ]
+  },
+  {
     "title": "Turn Latin typing into Georgian by keyboard layout",
     "text": "People often forget to switch the keyboard and type `gamarjoba` for გამარჯობა. Add `fixLayout(text)` that maps each key to the letter on the same key of the Georgian QWERTY layout. Capitals matter: `t` is ტ but `T` is თ. Name your source for the layout and test every letter.",
     "labels": [

@@ -1,6 +1,6 @@
-name: open the next task
+name: open the next tasks
 on:
-  schedule: [{ cron: '17 13 * * *' }]
+  schedule: [{ cron: '17 4,15 * * *' }]
   push: { branches: [main], paths: [.github/tasks.json] }
 permissions: { contents: read, issues: write }
 concurrency: new-task
@@ -17,10 +17,13 @@ jobs:
             const all = (await github.paginate(github.rest.issues.listForRepo, { ...repo, state: 'all' })).filter((i) => !i.pull_request);
             const free = all.filter((i) => i.state === 'open' && !i.assignees.length).length;
             if (free >= 45) return core.info(`${free} free issues are enough.`);
-            const next = tasks.find((t) => !all.some((i) => i.title === t.title));
-            if (!next) return core.info('No tasks left in the list.');
-            const help = next.labels.includes('no Georgian needed')
-              ? 'You do not need to know Georgian: use the [letter table](https://github.com/anipiro/kartuli/blob/main/docs/alphabet.md). '
-              : '';
-            const body = `${next.text}\n\n${help}New here? Read the [guide](https://github.com/anipiro/kartuli/blob/main/CONTRIBUTING.md) and comment \`/take\` to take this one.`;
-            await github.rest.issues.create({ ...repo, title: next.title, body, labels: ['good first issue', 'help wanted', ...next.labels] });
+            const left = tasks.filter((t) => !all.some((i) => i.title === t.title));
+            // A new list opens five at once, then the schedule opens one at a time.
+            for (const next of left.slice(0, context.eventName === 'push' ? 5 : 1)) {
+              const help = next.labels.includes('no Georgian needed')
+                ? 'You do not need to know Georgian: use the [letter table](https://github.com/anipiro/kartuli/blob/main/docs/alphabet.md). '
+                : '';
+              const body = `${next.text}\n\n${help}New here? Read the [guide](https://github.com/anipiro/kartuli/blob/main/CONTRIBUTING.md) and comment \`/take\` to take this one.`;
+              await github.rest.issues.create({ ...repo, title: next.title, body, labels: ['good first issue', 'help wanted', ...next.labels] });
+              await new Promise((done) => setTimeout(done, 1500));
+            }

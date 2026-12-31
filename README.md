@@ -34,6 +34,8 @@ slugify('ვარდების თაიგული');             // "varde
 | `numberToWords(n)` | A whole number in Georgian words |
 | `slugify(text)` | Text for a web address |
 
+A [Python version](python/README.md) has just started, and most of its functions are open tasks.
+
 ## Known limits
 
 - `normalize` merges similar letters such as თ and ტ, so a few different words look the same. Use it to search, not to show text.
