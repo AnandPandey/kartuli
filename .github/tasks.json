@@ -1,0 +1,97 @@
+[
+  {
+    "title": "Turn Latin typing into Georgian by keyboard layout",
+    "text": "People often forget to switch the keyboard and type `gamarjoba` for გამარჯობა. Add `fixLayout(text)` that maps each key to the letter on the same key of the Georgian QWERTY layout. Capitals matter: `t` is ტ but `T` is თ. Name your source for the layout and test every letter.",
+    "labels": [
+      "code",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Search a list with filterBy",
+    "text": "Add `filterBy(list, query, getText)` that returns the items whose text matches the query in either alphabet, for example `filterBy(shops, 'vardebi', (shop) => shop.name)`. Build it on `matches`. Test an empty list and an empty query.",
+    "labels": [
+      "code",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Count syllables",
+    "text": "A Georgian word has as many syllables as it has vowels: ა, ე, ი, ო, უ. Add `syllables(word)` and tests for words with one to five syllables. Say what it returns for text without Georgian letters.",
+    "labels": [
+      "code",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Give a clear error for values that are not text",
+    "text": "`toLatin(null)` fails with `Cannot read properties of null`, while `hasGeorgian(null)` returns `false`. Make every text function throw the same clear `TypeError` that names the function, and test `null`, `undefined` and a number.",
+    "labels": [
+      "code",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Read the old Georgian alphabets",
+    "text": "`toLatin` leaves the old letters Asomtavruli (U+10A0 to U+10C5) and Nuskhuri (U+2D00 to U+2D25) as they are. Add `toModern(text)` that turns them into today's letters. The Unicode code charts list the pairs.",
+    "labels": [
+      "code",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Run the tests on Bun and Deno",
+    "text": "Many people use Bun or Deno instead of Node. Add a GitHub Actions job for each that checks a few functions, and note in the README what works.",
+    "labels": [
+      "tests",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Add an example that runs in the browser",
+    "text": "kartuli has no dependencies, so a page can load it without a build step. Add `examples/browser.html` that imports it with `<script type=\"module\">` and has one input that shows the result of `toLatin`.",
+    "labels": [
+      "docs",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Add a React search example",
+    "text": "Add `examples/react-search.jsx`: a short list and an input that filters it with `matches`, in either alphabet. Keep it to one component and explain in a comment how to run it.",
+    "labels": [
+      "docs",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Explain how to use kartuli with require",
+    "text": "The package is an ES module. Test which Node versions can load it with `require('kartuli')`, and add a short README note with what works and what to do in older versions.",
+    "labels": [
+      "docs",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Document every function with examples",
+    "text": "The comments in `src/` are one line each. Add a short JSDoc example, parameters and return value to every public function, so editors show them. Run each example to make sure that it is true.",
+    "labels": [
+      "docs",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Add the BGN/PCGN transliteration system",
+    "text": "Maps and passports abroad often use BGN/PCGN spelling. Add it as an option of `toLatin`. If the ISO 9984 task is already merged, use the same option. Name your source for the letter table.",
+    "labels": [
+      "code",
+      "no Georgian needed"
+    ]
+  },
+  {
+    "title": "Write fractions and decimals in words",
+    "text": "`numberToWords(1.5)` throws an error. Suggest in the comments how decimals are read aloud in Georgian, with examples, and then add them. Whole numbers must stay as they are.",
+    "labels": [
+      "language"
+    ]
+  }
+]

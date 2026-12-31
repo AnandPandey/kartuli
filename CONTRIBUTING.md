@@ -2,7 +2,7 @@
 
 გამოცდილება საჭირო არ არის. ერთი პატარა, სასარგებლო ცვლილება საკმარისია.
 
-1. აირჩიეთ თავისუფალი [issue](https://github.com/anipiro/kartuli/issues) და დაწერეთ კომენტარი, რომ მასზე მუშაობთ.
+1. აირჩიეთ თავისუფალი [issue](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee) და კომენტარში დაწერეთ `/take`. ის მაშინვე თქვენზე ჩაიწერება.
 2. დააჭირეთ **Fork** და ჩამოტვირთეთ თქვენი ასლი: `git clone https://github.com/თქვენი-სახელი/kartuli`
 3. შექმენით ტოტი: `git checkout -b my-change`
 4. შეიტანეთ ცვლილება და დაამატეთ ტესტი ფაილში `test/index.test.js`.
@@ -17,7 +17,7 @@ No experience needed. One small, useful change is enough.
 
 **You do not need to know Georgian.** Pick an issue marked [no Georgian needed](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+label%3A%22no+Georgian+needed%22) and use the [letter table](docs/alphabet.md).
 
-1. Pick a free [issue](https://github.com/anipiro/kartuli/issues) and comment that you are working on it.
+1. Pick a free [issue](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee) and comment `/take`. It is assigned to you at once, one issue at a time.
 2. Press **Fork** and clone your copy: `git clone https://github.com/YOUR-NAME/kartuli`
 3. Make a branch: `git checkout -b my-change`
 4. Make the change and add a test in `test/index.test.js`.

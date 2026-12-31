@@ -1,0 +1,25 @@
+name: take an issue
+on: { issue_comment: { types: [created] } }
+permissions: { issues: write }
+concurrency: take-${{ github.event.issue.number }}
+jobs:
+  take:
+    if: ${{ !github.event.issue.pull_request && github.event.issue.state == 'open' && startsWith(github.event.comment.body, '/take') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const repo = context.repo;
+            const issue_number = context.issue.number;
+            const user = context.payload.comment.user.login;
+            const say = (body) => github.rest.issues.createComment({ ...repo, issue_number, body });
+            const { data: issue } = await github.rest.issues.get({ ...repo, issue_number });
+            const free = 'https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee';
+            if (issue.assignees.some((a) => a.login === user)) return;
+            if (issue.assignees.length) return say(`Someone is already working on this one. These issues are [still free](${free}).`);
+            const { data: mine } = await github.rest.issues.listForRepo({ ...repo, state: 'open', assignee: user });
+            const other = mine.find((i) => !i.pull_request);
+            if (other) return say(`You already have #${other.number}. Please finish it first, so that others get a turn.`);
+            await github.rest.issues.addAssignees({ ...repo, issue_number, assignees: [user] });
+            await say(`It is yours, @${user}. The [guide](https://github.com/anipiro/kartuli/blob/main/CONTRIBUTING.md) shows the steps, and questions are welcome here. If you change your mind, just say so.\n\n_Automatic reply_`);
