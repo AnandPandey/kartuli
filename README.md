@@ -5,7 +5,7 @@ Small JavaScript tools for Georgian text. No dependencies.
 ქართული ტექსტის პატარა JavaScript ხელსაწყოები. [როგორ ჩავერთო](CONTRIBUTING.md)
 
 **Looking for a first open-source task?** You do not need to know Georgian. Choose one and comment `/take`; it is yours at once.
-[JavaScript](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22no+Georgian+needed%22+-label%3Apython) · [Python](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3Apython) · [Tests](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3Atests) · [All free tasks](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee) · [How to start](CONTRIBUTING.md)
+[JavaScript](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22no+Georgian+needed%22+-label%3Apython) · [Python](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3Apython) · [Tests](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3Atests) · [All free tasks](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee) · [How to start](CONTRIBUTING.md) · [Open in the browser](https://codespaces.new/anipiro/kartuli)
 
 People often type Georgian in Latin letters, each in their own way. `kartuli` understands `wyali`, `tsqali` and `წყალი` as the same word, so search boxes and chatbots can too.
 
@@ -49,5 +49,9 @@ A [Python version](python/README.md) has just started, and most of its functions
 New to open source? Pick an issue marked [good first issue](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22good+first+issue%22). The [guide](CONTRIBUTING.md) is in Georgian and English.
 
 Do not know Georgian? Many tasks are plain JavaScript: see [no Georgian needed](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+label%3A%22no+Georgian+needed%22) and the [letter table](docs/alphabet.md).
+
+## Thank you
+
+- [@cigdemsehitoglu](https://github.com/cigdemsehitoglu): city search example ([#39](https://github.com/anipiro/kartuli/pull/39))
 
 Built with AI help. MIT licence.

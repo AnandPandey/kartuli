@@ -2,6 +2,8 @@
 
 გამოცდილება საჭირო არ არის. ერთი პატარა, სასარგებლო ცვლილება საკმარისია.
 
+**არ გინდათ არაფრის დაყენება?** გახსენით პროექტი ბრაუზერში: [GitHub Codespaces](https://codespaces.new/anipiro/kartuli).
+
 1. აირჩიეთ თავისუფალი [issue](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee) და კომენტარში დაწერეთ `/take`. ის მაშინვე თქვენზე ჩაიწერება.
 2. დააჭირეთ **Fork** და ჩამოტვირთეთ თქვენი ასლი: `git clone https://github.com/თქვენი-სახელი/kartuli`
 3. შექმენით ტოტი: `git checkout -b my-change`
@@ -16,6 +18,8 @@
 No experience needed. One small, useful change is enough.
 
 **You do not need to know Georgian.** Pick an issue marked [no Georgian needed](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+label%3A%22no+Georgian+needed%22) and use the [letter table](docs/alphabet.md).
+
+**Do not want to install anything?** Open the project in your browser with [GitHub Codespaces](https://codespaces.new/anipiro/kartuli). It uses your own free GitHub hours.
 
 **Prefer Python?** See the [Python guide](python/README.md).
 
