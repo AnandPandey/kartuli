@@ -34,6 +34,7 @@ slugify('ვარდების თაიგული');             // "varde
 | `toGeorgian(text)` | Latin with apostrophes back to Georgian |
 | `normalize(text)` | One comparable form for either alphabet |
 | `matches(text, query)` | Does the text contain the query, in either alphabet? |
+| `findMatch(text, query)` | Where the first match starts and ends in the text, or `null` |
 | `numberToWords(n)` | A whole number in Georgian words |
 | `slugify(text)` | Text for a web address |
 
@@ -52,6 +53,7 @@ Do not know Georgian? Many tasks are plain JavaScript: see [no Georgian needed](
 
 ## Thank you
 
-- [@cigdemsehitoglu](https://github.com/cigdemsehitoglu): city search example ([#39](https://github.com/anipiro/kartuli/pull/39))
+- [@cigdemsehitoglu](https://github.com/cigdemsehitoglu): city search example ([#39](https://github.com/anipiro/kartuli/pull/39)) and `findMatch` ([#41](https://github.com/anipiro/kartuli/pull/41))
+- [@ayush57-cmd](https://github.com/ayush57-cmd): `number_to_words` in Python ([#40](https://github.com/anipiro/kartuli/pull/40))
 
 Built with AI help. MIT licence.
