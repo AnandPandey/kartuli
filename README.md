@@ -7,7 +7,9 @@ Small JavaScript tools for Georgian text. No dependencies.
 **Looking for a first open-source task?** You do not need to know Georgian. Choose one and comment `/take`; it is yours at once.
 [JavaScript](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3A%22no+Georgian+needed%22+-label%3Apython) · [Python](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3Apython) · [Tests](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3Atests) · [All free tasks](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee) · [How to start](CONTRIBUTING.md) · [Open in the browser](https://codespaces.new/anipiro/kartuli)
 
-People often type Georgian in Latin letters, each in their own way. `kartuli` understands `wyali`, `tsqali` and `წყალი` as the same word, so search boxes and chatbots can too.
+**Made with:** JavaScript (Node 20 or newer) and Python (3.10 or newer).
+
+**Why it matters:** people often type Georgian in Latin letters, each in their own way. `kartuli` understands `wyali`, `tsqali` and `წყალი` as the same word, so search boxes and chatbots can too.
 
 ## Use
 
@@ -44,6 +46,15 @@ A [Python version](python/README.md) has just started, and most of its functions
 
 - `normalize` merges similar letters such as თ and ტ, so a few different words look the same. Use it to search, not to show text.
 - `toGeorgian` reads `ts` as ც, so თ followed by ს does not survive a round trip.
+
+## Run it on your computer
+
+```sh
+git clone https://github.com/anipiro/kartuli
+cd kartuli
+npm test                  # JavaScript; there is nothing to install
+node examples/cities.js   # a small search example
+```
 
 ## Contribute
 

@@ -32,6 +32,16 @@ No experience needed. One small, useful change is enough.
 
 You may use AI tools, but you must understand the code and say so in the pull request.
 
+## Code style
+
+- Plain JavaScript modules (Node 20 or newer) or plain Python (3.10 or newer), with no dependencies.
+- Small functions and clear names. Follow the style of the file you change.
+- A new JavaScript function is exported in `src/index.js` and described in `src/index.d.ts`.
+
+## Winter of Code Social
+
+Taking part in [Winter of Code Social](https://woc.codesocial.tech)? Register there first, and say so in your pull request. Issues show their difficulty: `level 1` is small, `level 2` needs more work, `level 3` is the hardest. Before merging, the maintainer adds `wocs` and one level to your pull request. The level of the finished work can differ from the level of the issue.
+
 ## What gets merged
 
 - It solves a real problem and has a test.
