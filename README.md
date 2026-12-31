@@ -1,0 +1,46 @@
+# kartuli
+
+Small JavaScript tools for Georgian text. No dependencies.
+
+ქართული ტექსტის პატარა JavaScript ხელსაწყოები. [როგორ ჩავერთო](CONTRIBUTING.md)
+
+People often type Georgian in Latin letters, each in their own way. `kartuli` understands `wyali`, `tsqali` and `წყალი` as the same word, so search boxes and chatbots can too.
+
+## Use
+
+Not on npm yet. Install from GitHub:
+
+```sh
+npm install github:anipiro/kartuli
+```
+
+```js
+import { matches, numberToWords, slugify, toGeorgian, toLatin } from 'kartuli';
+
+matches('ვარდების თაიგული', 'vardebi'); // true
+toLatin('წყალი');                        // "ts'q'ali"
+toGeorgian("ts'q'ali");                  // "წყალი"
+numberToWords(1995);                     // "ათას ცხრაას ოთხმოცდათხუთმეტი"
+slugify('ვარდების თაიგული');             // "vardebis-taiguli"
+```
+
+| Function | What it does |
+| --- | --- |
+| `hasGeorgian(text)` | Is there any Georgian letter? |
+| `toLatin(text)` | Georgian to Latin, national system of 2002 |
+| `toGeorgian(text)` | Latin with apostrophes back to Georgian |
+| `normalize(text)` | One comparable form for either alphabet |
+| `matches(text, query)` | Does the text contain the query, in either alphabet? |
+| `numberToWords(n)` | A whole number in Georgian words |
+| `slugify(text)` | Text for a web address |
+
+## Known limits
+
+- `normalize` merges similar letters such as თ and ტ, so a few different words look the same. Use it to search, not to show text.
+- `toGeorgian` reads `ts` as ც, so თ followed by ს does not survive a round trip.
+
+## Contribute
+
+New to open source? Pick an issue marked [good first issue](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). The [guide](CONTRIBUTING.md) is in Georgian and English.
+
+Built with AI help. MIT licence.

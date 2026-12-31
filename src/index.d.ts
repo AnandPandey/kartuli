@@ -1,0 +1,7 @@
+export function hasGeorgian(text: string): boolean;
+export function toLatin(text: string): string;
+export function toGeorgian(text: string): string;
+export function normalize(text: string): string;
+export function matches(text: string, query: string): boolean;
+export function numberToWords(n: number): string;
+export function slugify(text: string): string;

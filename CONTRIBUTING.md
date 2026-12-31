@@ -1,0 +1,33 @@
+# როგორ ჩავერთო
+
+გამოცდილება საჭირო არ არის. ერთი პატარა, სასარგებლო ცვლილება საკმარისია.
+
+1. აირჩიეთ თავისუფალი [issue](https://github.com/anipiro/kartuli/issues) და დაწერეთ კომენტარი, რომ მასზე მუშაობთ.
+2. დააჭირეთ **Fork** და ჩამოტვირთეთ თქვენი ასლი: `git clone https://github.com/თქვენი-სახელი/kartuli`
+3. შექმენით ტოტი: `git checkout -b my-change`
+4. შეიტანეთ ცვლილება და დაამატეთ ტესტი ფაილში `test/index.test.js`.
+5. გაუშვით `npm test`. საჭიროა Node 20 ან უფრო ახალი.
+6. ატვირთეთ ცვლილება და გახსენით pull request. მოკლედ დაწერეთ, რა შეცვალეთ და რატომ.
+
+ხელოვნური ინტელექტის გამოყენება შეგიძლიათ, მაგრამ კოდი თქვენ უნდა გესმოდეთ და ამის შესახებ pull request-ში დაწეროთ.
+
+# How to contribute
+
+No experience needed. One small, useful change is enough.
+
+1. Pick a free [issue](https://github.com/anipiro/kartuli/issues) and comment that you are working on it.
+2. Press **Fork** and clone your copy: `git clone https://github.com/YOUR-NAME/kartuli`
+3. Make a branch: `git checkout -b my-change`
+4. Make the change and add a test in `test/index.test.js`.
+5. Run `npm test`. You need Node 20 or newer.
+6. Push, open a pull request, and say briefly what changed and why.
+
+You may use AI tools, but you must understand the code and say so in the pull request.
+
+## What gets merged
+
+- It solves a real problem and has a test.
+- For language questions, it names a source or gives examples.
+- One change per pull request. Empty changes made only to raise a count are closed.
+
+Be kind and patient. Questions in Georgian or English are both welcome.
