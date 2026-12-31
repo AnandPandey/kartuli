@@ -43,4 +43,6 @@ slugify('ვარდების თაიგული');             // "varde
 
 New to open source? Pick an issue marked [good first issue](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). The [guide](CONTRIBUTING.md) is in Georgian and English.
 
+Do not know Georgian? Many tasks are plain JavaScript: see [no Georgian needed](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+label%3A%22no+Georgian+needed%22) and the [letter table](docs/alphabet.md).
+
 Built with AI help. MIT licence.

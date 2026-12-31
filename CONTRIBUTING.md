@@ -15,6 +15,8 @@
 
 No experience needed. One small, useful change is enough.
 
+**You do not need to know Georgian.** Pick an issue marked [no Georgian needed](https://github.com/anipiro/kartuli/issues?q=is%3Aissue+is%3Aopen+label%3A%22no+Georgian+needed%22) and use the [letter table](docs/alphabet.md).
+
 1. Pick a free [issue](https://github.com/anipiro/kartuli/issues) and comment that you are working on it.
 2. Press **Fork** and clone your copy: `git clone https://github.com/YOUR-NAME/kartuli`
 3. Make a branch: `git checkout -b my-change`
