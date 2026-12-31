@@ -4,7 +4,17 @@ permissions: { issues: write }
 concurrency: take-${{ github.event.issue.number }}
 jobs:
   take:
-    if: ${{ !github.event.issue.pull_request && github.event.issue.state == 'open' && startsWith(github.event.comment.body, '/take') }}
+    # `/take`, or a plain sentence from a visitor such as "I'd like to work on this".
+    if: >-
+      ${{ !github.event.issue.pull_request && github.event.issue.state == 'open' && (
+        startsWith(github.event.comment.body, '/take') || (
+          github.event.comment.user.type != 'Bot' && github.event.comment.author_association != 'OWNER' && (
+            contains(github.event.comment.body, 'like to take') ||
+            contains(github.event.comment.body, 'like to work on') ||
+            contains(github.event.comment.body, 'can i take') ||
+            contains(github.event.comment.body, 'can i work on') ||
+            contains(github.event.comment.body, 'assign me') ||
+            contains(github.event.comment.body, 'assign this to me')))) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@v7
@@ -22,4 +32,4 @@ jobs:
             const other = mine.find((i) => !i.pull_request);
             if (other) return say(`You already have #${other.number}. Please finish it first, so that others get a turn.`);
             await github.rest.issues.addAssignees({ ...repo, issue_number, assignees: [user] });
-            await say(`It is yours, @${user}. The [guide](https://github.com/anipiro/kartuli/blob/main/CONTRIBUTING.md) shows the steps, and questions are welcome here. If you change your mind, just say so.\n\n_Automatic reply_`);
+            await say(`It is yours, @${user}. The [guide](https://github.com/anipiro/kartuli/blob/main/CONTRIBUTING.md) shows the steps, you can [work in the browser](https://codespaces.new/anipiro/kartuli) without installing anything, and questions are welcome here. If you change your mind, just say so.\n\n_Automatic reply_`);
