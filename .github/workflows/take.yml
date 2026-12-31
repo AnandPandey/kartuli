@@ -1,6 +1,6 @@
 name: take an issue
 on: { issue_comment: { types: [created] } }
-permissions: { issues: write }
+permissions: { issues: write, pull-requests: read }
 concurrency: take-${{ github.event.issue.number }}
 jobs:
   take:
@@ -31,5 +31,9 @@ jobs:
             const { data: mine } = await github.rest.issues.listForRepo({ ...repo, state: 'open', assignee: user });
             const other = mine.find((i) => !i.pull_request);
             if (other) return say(`You already have #${other.number}. Please finish it first, so that others get a turn.`);
+            // One finished task per person, so that new people get a turn.
+            const closed = await github.paginate(github.rest.pulls.list, { ...repo, state: 'closed', per_page: 100 });
+            const done = closed.find((p) => p.merged_at && p.user?.login === user);
+            if (done) return say(`Thank you for #${done.number}, @${user}! Each person can take one task here, so that more new people get a first contribution. Ideas and bug reports are always welcome.\n\n_Automatic reply_`);
             await github.rest.issues.addAssignees({ ...repo, issue_number, assignees: [user] });
             await say(`It is yours, @${user}. The [guide](https://github.com/anipiro/kartuli/blob/main/CONTRIBUTING.md) shows the steps, you can [work in the browser](https://codespaces.new/anipiro/kartuli) without installing anything, and questions are welcome here. If you change your mind, just say so.\n\n_Automatic reply_`);
